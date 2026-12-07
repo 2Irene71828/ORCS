@@ -1,0 +1,12 @@
+[package]
+name = "elf"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+object = { version = "0.41", default-features = false, features = ["read_core", "elf", "std"] }
+schema = { path = "../schema" }
+thiserror = "2"
+
+[dev-dependencies]
+test_support = { path = "../../tests/test_support" }

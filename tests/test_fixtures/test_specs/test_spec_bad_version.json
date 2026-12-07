@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "executable": "example",
+  "libraries": [
+    {
+      "name": "libc.so.6",
+      "source": "static_elf"
+    }
+  ],
+  "symbol_versions": [
+    {
+      "library": "libc.so.6",
+      "version": "GLIBC_2.34",
+      "source": "static_elf"
+    }
+  ],
+  "cpu_features": [
+    {
+      "feature": "AVX2",
+      "cpuinfo_flag": "avx2",
+      "source": "static_elf"
+    }
+  ],
+  "syscalls": [
+    {
+      "number": 39,
+      "name": "getpid",
+      "calls": 3,
+      "results": [
+        {
+          "errno": 0,
+          "count": 3
+        }
+      ],
+      "source": "observed"
+    }
+  ]
+}

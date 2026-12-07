@@ -1,1 +1,2 @@
 * text=auto eol=lf
+tests/test_fixtures/test_bin/* -text

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "executable": "test_nolibc_counts",
+  "libraries": [],
+  "symbol_versions": [],
+  "cpu_features": [],
+  "syscalls": []
+}

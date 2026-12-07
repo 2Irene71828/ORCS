@@ -1,0 +1,16 @@
+[package]
+name = "cli"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "orcs"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+elf = { path = "../elf" }
+schema = { path = "../schema" }
+
+[dev-dependencies]
+test_support = { path = "../../tests/test_support" }
