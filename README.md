@@ -1,6 +1,6 @@
 # ORCS: Observed Runtime Capability Specification
 
-ORCS reads a Linux program and writes down, in one JSON file (the *specification*), what the program needs from the machine: libraries, library versions, CPU features, system calls. Later, on another machine, it checks the file and reports what is missing.
+ORCS reads a Linux program and writes down, in one JSON file (the specification), what the program needs from the machine: libraries, library versions, CPU features, system calls. Later, on another machine, it checks the file and reports what is missing.
 
 This repository is a Rust workspace (several crates built together). Work on **Phase 1: static ELF analysis** uses three crates:
 

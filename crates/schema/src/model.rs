@@ -1,8 +1,6 @@
 //! The types of the specification file. The order of the fields in each struct is part of the
 //! design: it is the order in the JSON file and, through the derived 'Ord', the sort order.
 //! Do not reorder fields.
-// SKELETON: remove the next line when this file is finished.
-#![allow(unused_variables, unused_imports, dead_code)]
 
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -27,7 +25,10 @@ impl Source {
     ///
     /// In: nothing. Out: the text. Fails: never.
     pub fn as_str(&self) -> &'static str {
-        todo!("write this body from the doc comment above")
+        match self {
+            Source::StaticElf => "static_elf",
+            Source::Observed => "observed",
+        }
     }
 }
 
@@ -95,6 +96,13 @@ impl Specification {
     /// In: the executable's file name. Out: 'schema_version' = 'SCHEMA_VERSION', 'executable'
     /// copied from the argument, all four lists empty. Fails: never.
     pub fn new(executable: &str) -> Specification {
-        todo!("write this body from the doc comment above")
+        Specification {
+            schema_version: SCHEMA_VERSION,
+            executable: executable.to_string(),
+            libraries: Vec::new(),
+            symbol_versions: Vec::new(),
+            cpu_features: Vec::new(),
+            syscalls: Vec::new(),
+        }
     }
 }
