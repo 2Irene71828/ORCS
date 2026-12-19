@@ -18,5 +18,37 @@ use crate::validate::validate_elf_bytes;
 /// Fails: whatever 'validate_elf_bytes' returns (it is called first);
 /// 'Malformed' for any error returned by 'object'.
 pub fn needed_libraries(data: &[u8]) -> Result<Vec<LibraryEntry>, ElfError> {
-    todo!("write this body from the doc comment above")
+    validate_elf_bytes(data)?;
+
+    let header = FileHeader64::<Endianness>::parse(data)?;
+    let endian = header.endian()?;
+    let sections = header.sections(endian, data)?;
+
+    let mut entries = Vec::new();
+
+    for section in sections.iter() {
+        if let Some((dynamic, strtab_idx)) = section.dynamic(endian, data)? {
+            let strings = sections.strings(endian, data, strtab_idx)?;
+            for entry in dynamic {
+                let tag: u64 = entry.d_tag(endian);
+                if tag == u64::from(DT_NULL) {
+                    break;
+                }
+                if tag == u64::from(DT_NEEDED) {
+                    let raw_name = entry.string(endian, strings)?;
+                    let name = std::str::from_utf8(raw_name).map_err(|e| {
+                        ElfError::Malformed(format!("DT_NEEDED name is not UTF-8: {e}"))
+                    })?;
+                    entries.push(LibraryEntry {
+                        name: name.to_string(),
+                        source: Source::StaticElf,
+                    });
+                }
+            }
+        }
+    }
+
+    entries.sort();
+    entries.dedup();
+    Ok(entries)
 }
