@@ -14,7 +14,8 @@ fn fixture_bytes(name: &str) -> Vec<u8> {
 /// validate_elf_bytes accepts test_bin/test_hello_dynamic.
 #[test]
 fn test_accepts_dynamic_executable() {
-    todo!("write this body from the doc comment above")
+    let data = fixture_bytes("test_hello_dynamic");
+    assert!(validate_elf_bytes(&data).is_ok());
 }
 
 /// validate_elf_bytes accepts test_bin/test_nolibc_counts.
