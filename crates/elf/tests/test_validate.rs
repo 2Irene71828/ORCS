@@ -21,7 +21,8 @@ fn test_accepts_dynamic_executable() {
 /// validate_elf_bytes accepts test_bin/test_nolibc_counts.
 #[test]
 fn test_accepts_static_executable() {
-    todo!("write this body from the doc comment above")
+    let data = fixture_bytes("test_nolibc_counts");
+    assert!(validate_elf_bytes(&data).is_ok());
 }
 
 /// test_bin/test_script.sh gives Script.
