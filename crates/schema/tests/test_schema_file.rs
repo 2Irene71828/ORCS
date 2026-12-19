@@ -18,6 +18,6 @@ fn test_regenerate_schema_file() {
     let generated=specification_schema_json().unwrap();
     let schemas_dir= test_repo_root().join("schemas");
     std::fs::create_dir_all(&schemas_dir).unwrap();
-    std::fs::write(schemas_dir.join("specification_schema_json"),generated).unwrap();
+    std::fs::write(schemas_dir.join("specification.schema.json"),generated).unwrap();
 
 }
