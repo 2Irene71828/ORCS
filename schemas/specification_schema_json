@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Specification",
+  "description": "The whole specification file. 'executable' is the file name only, never a directory path.",
+  "type": "object",
+  "properties": {
+    "cpu_features": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CpuFeatureEntry"
+      }
+    },
+    "executable": {
+      "type": "string"
+    },
+    "libraries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LibraryEntry"
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "symbol_versions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SymbolVersionEntry"
+      }
+    },
+    "syscalls": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SyscallEntry"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "executable",
+    "libraries",
+    "symbol_versions",
+    "cpu_features",
+    "syscalls"
+  ],
+  "$defs": {
+    "CpuFeatureEntry": {
+      "description": "A CPU feature, for example 'AVX2', and the matching word in the 'flags' line of\n'/proc/cpuinfo' ('avx2'). 'None' means ORCS does not know that word; it is 'null' in JSON.",
+      "type": "object",
+      "properties": {
+        "cpuinfo_flag": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "feature": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "feature",
+        "source"
+      ]
+    },
+    "LibraryEntry": {
+      "description": "A shared library the program needs, for example 'libc.so.6'.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "source"
+      ]
+    },
+    "Source": {
+      "description": "Where an entry came from. In the JSON file: '\"static_elf\"' or '\"observed\"'.",
+      "oneOf": [
+        {
+          "description": "Read from the executable file without running it.",
+          "type": "string",
+          "const": "static_elf"
+        },
+        {
+          "description": "Seen while the program ran.",
+          "type": "string",
+          "const": "observed"
+        }
+      ]
+    },
+    "SymbolVersionEntry": {
+      "description": "A version the program needs from a library, for example 'libc.so.6' and 'GLIBC_2.34'.",
+      "type": "object",
+      "properties": {
+        "library": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "library",
+        "version",
+        "source"
+      ]
+    },
+    "SyscallEntry": {
+      "description": "One system call: its number, its name, how many times it was made, and the results.",
+      "type": "object",
+      "properties": {
+        "calls": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SyscallResult"
+          }
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "name",
+        "calls",
+        "results",
+        "source"
+      ]
+    },
+    "SyscallResult": {
+      "description": "How many times a system call ended with one result. 'errno' 0 means success, 9 means 'EBADF'.",
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "errno": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "errno",
+        "count"
+      ]
+    }
+  }
+}
