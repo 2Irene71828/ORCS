@@ -25,12 +25,40 @@ use crate::error::ElfError;
 /// The file type field (program, library, object file) is not checked on purpose:
 /// an object file (.o) passes and gives empty lists. This is a documented limit.
 pub fn validate_elf_bytes(data: &[u8]) -> Result<(), ElfError> {
-    todo!("write this body from the doc comment above")
+    // 1. Scripts start with the shebang "#!"
+    if data.starts_with(b"#!") {
+        return Err(ElfError::Script);
+    }
+    // 2. No ELF magic (also catches empty input)
+    if !data.starts_with(b"\x7fELF") {
+        return Err(ElfError::NotElf);
+    }
+    // 3. Make sure data[19] exists before indexing
+    if data.len() < 20 {
+        return Err(ElfError::Malformed(
+            "file ends inside the ELF header".to_string(),
+        ));
+    }
+    // 4. EI_CLASS: 2 = 64-bit
+    if data[4] != 2 {
+        return Err(ElfError::Not64Bit);
+    }
+    // 5. EI_DATA: 1 = little-endian; e_machine: 62 = x86-64
+    let machine = u16::from_le_bytes([data[18], data[19]]);
+    if data[5] != 1 || machine != 62 {
+        return Err(ElfError::NotX86_64);
+    }
+    // 6. Full header parse; object::Error converts to ElfError via `?`
+    FileHeader64::<Endianness>::parse(data)?;
+    Ok(())
 }
 
 /// Read a file from disk.
 ///
 /// In: the path. Out: the bytes of the file. Fails: 'Io' with 'path' set to the argument.
 pub fn read_elf_file(path: &Path) -> Result<Vec<u8>, ElfError> {
-    todo!("write this body from the doc comment above")
+    std::fs::read(path).map_err(|source| ElfError::Io {
+        path: path.to_path_buf(),
+        source,
+    })
 }
