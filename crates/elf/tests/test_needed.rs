@@ -22,7 +22,7 @@ fn names(data: &[u8]) -> Vec<String> {
 /// test_bin/test_hello_dynamic gives exactly the libraries that 'readelf -d' shows as NEEDED. Take the expected names from readelf, not from this program.
 #[test]
 fn test_dynamic_lists_libc() {
-    todo!("write this body from the doc comment above")
+    assert_eq!(names(&fixture_bytes("test_hello_dynamic")), vec!["libc.so.6"]);
 }
 
 /// test_bin/test_nolibc_counts gives an empty list.
