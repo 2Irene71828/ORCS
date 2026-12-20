@@ -40,7 +40,14 @@ fn test_static_has_no_required_versions() {
 /// test_bin/test_fork_thread: 'readelf -V' shows GLIBC_2.4 first; the function must return the versions in text order (GLIBC_2.2.5, GLIBC_2.34, GLIBC_2.4).
 #[test]
 fn test_required_versions_are_sorted_as_text() {
-    todo!("write this body from the doc comment above")
+    assert_eq!(
+        pairs(&fixture_bytes("test_fork_thread")),
+        vec![
+            ("libc.so.6".to_string(), "GLIBC_2.2.5".to_string()),
+            ("libc.so.6".to_string(), "GLIBC_2.34".to_string()),
+            ("libc.so.6".to_string(), "GLIBC_2.4".to_string()),
+        ]
+    );
 }
 
 /// needed_libraries / required_symbol_versions given the five bytes b"hello" returns NotElf.
