@@ -22,7 +22,13 @@ fn pairs(data: &[u8]) -> Vec<(String, String)> {
 /// test_bin/test_hello_dynamic gives exactly the versions that 'readelf -V' lists under "Version needs", each with library libc.so.6. Take the expected values from readelf.
 #[test]
 fn test_required_versions_of_hello() {
-    todo!("write this body from the doc comment above")
+    assert_eq!(
+        pairs(&fixture_bytes("test_hello_dynamic")),
+        vec![
+            ("libc.so.6".to_string(), "GLIBC_2.2.5".to_string()),
+            ("libc.so.6".to_string(), "GLIBC_2.34".to_string()),
+        ]
+    );
 }
 
 /// test_bin/test_nolibc_counts gives an empty list.
