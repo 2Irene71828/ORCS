@@ -43,5 +43,5 @@ fn test_two_libs_are_sorted() {
 /// needed_libraries / required_symbol_versions given the five bytes b"hello" returns NotElf.
 #[test]
 fn test_rejects_non_elf_bytes() {
-    todo!("write this body from the doc comment above")
+    assert!(matches!(needed_libraries(b"hello"), Err(ElfError::NotElf)));
 }
