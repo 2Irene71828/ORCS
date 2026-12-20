@@ -34,7 +34,7 @@ fn test_required_versions_of_hello() {
 /// test_bin/test_nolibc_counts gives an empty list.
 #[test]
 fn test_static_has_no_required_versions() {
-    todo!("write this body from the doc comment above")
+    assert!(pairs(&fixture_bytes("test_nolibc_counts")).is_empty());
 }
 
 /// test_bin/test_fork_thread: 'readelf -V' shows GLIBC_2.4 first; the function must return the versions in text order (GLIBC_2.2.5, GLIBC_2.34, GLIBC_2.4).
