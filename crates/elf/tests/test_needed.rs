@@ -34,7 +34,10 @@ fn test_static_has_no_libraries() {
 /// test_bin/test_two_libs: readelf lists libm.so.6 before libc.so.6; the function must return them in sorted order (libc.so.6 first).
 #[test]
 fn test_two_libs_are_sorted() {
-    todo!("write this body from the doc comment above")
+    assert_eq!(
+        names(&fixture_bytes("test_two_libs")),
+        vec!["libc.so.6", "libm.so.6"]
+    );
 }
 
 /// needed_libraries / required_symbol_versions given the five bytes b"hello" returns NotElf.
