@@ -28,7 +28,7 @@ fn test_dynamic_lists_libc() {
 /// test_bin/test_nolibc_counts gives an empty list.
 #[test]
 fn test_static_has_no_libraries() {
-    todo!("write this body from the doc comment above")
+    assert!(names(&fixture_bytes("test_nolibc_counts")).is_empty());
 }
 
 /// test_bin/test_two_libs: readelf lists libm.so.6 before libc.so.6; the function must return them in sorted order (libc.so.6 first).
