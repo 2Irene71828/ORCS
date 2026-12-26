@@ -26,25 +26,33 @@ fn test_accepts_static_executable() {
 /// test_bin/test_script.sh gives Script.
 #[test]
 fn test_rejects_script() {
-    todo!("write this body from the doc comment above")
+    let bytes=fixture_bytes("test_script.sh");
+    let result=validate_elf_bytes(&bytes);
+    assert!(matches!(result,Err(ElfError::Script)),"got {result:?}");
 }
 
 /// test_bin/test_not_elf.txt gives NotElf.
 #[test]
 fn test_rejects_text_file() {
-    todo!("write this body from the doc comment above")
+    let bytes=fixture_bytes("test_not_elf.txt");
+    let result=validate_elf_bytes(&bytes);
+    assert!(matches!(result, Err(ElfError::NotElf)), "got {result:?}");
 }
 
 /// test_bin/test_empty gives NotElf.
 #[test]
 fn test_rejects_empty_file() {
-    todo!("write this body from the doc comment above")
+    let bytes=fixture_bytes("test_empty");
+    let result = validate_elf_bytes(&bytes);
+    assert!(matches!(result, Err(ElfError::NotElf)), "got {result:?}");
 }
 
 /// test_bin/test_elf32 gives Not64Bit.
 #[test]
 fn test_rejects_32_bit() {
-    todo!("write this body from the doc comment above")
+    let bytes=fixture_bytes("test_elf32");
+    let result=validate_elf_bytes(&bytes);
+    assert!(matches!(result,Err(ElfError::Not64Bit)),"got {result:?}");
 }
 
 /// test_bin/test_wrong_machine gives NotX86_64.
