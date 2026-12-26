@@ -1,6 +1,3 @@
-// SKELETON: remove the next line when this file is finished.
-#![allow(unused_variables, unused_imports, dead_code)]
-
 use elf::error::ElfError;
 use elf::needed::needed_libraries;
 use test_support::test_fixture_path;
@@ -19,26 +16,36 @@ fn names(data: &[u8]) -> Vec<String> {
         .collect()
 }
 
-/// test_bin/test_hello_dynamic gives exactly the libraries that 'readelf -d' shows as NEEDED. Take the expected names from readelf, not from this program.
+/// test_bin/test_hello_dynamic gives exactly the libraries that `readelf -d` shows as NEEDED. Take the expected names from readelf, not from this program.
 #[test]
 fn test_dynamic_lists_libc() {
-    todo!("write this body from the doc comment above")
+    assert_eq!(names(&fixture_bytes("test_hello_dynamic")), ["libc.so.6"]);
 }
 
 /// test_bin/test_nolibc_counts gives an empty list.
 #[test]
 fn test_static_has_no_libraries() {
-    todo!("write this body from the doc comment above")
+    assert!(
+        needed_libraries(&fixture_bytes("test_nolibc_counts"))
+            .unwrap()
+            .is_empty()
+    );
 }
 
 /// test_bin/test_two_libs: readelf lists libm.so.6 before libc.so.6; the function must return them in sorted order (libc.so.6 first).
 #[test]
 fn test_two_libs_are_sorted() {
-    todo!("write this body from the doc comment above")
+    assert_eq!(
+        names(&fixture_bytes("test_two_libs")),
+        ["libc.so.6", "libm.so.6"]
+    );
 }
 
 /// needed_libraries / required_symbol_versions given the five bytes b"hello" returns NotElf.
 #[test]
 fn test_rejects_non_elf_bytes() {
-    todo!("write this body from the doc comment above")
+    match needed_libraries(b"hello") {
+        Err(ElfError::NotElf) => {}
+        other => panic!("expected Err(ElfError::NotElf), got {other:?}"),
+    }
 }
