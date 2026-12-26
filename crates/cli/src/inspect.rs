@@ -1,6 +1,4 @@
 //! 'orcs inspect': the static part of a specification.
-// SKELETON: remove the next line when this file is finished.
-#![allow(unused_variables, unused_imports, dead_code)]
 
 use elf::error::ElfError;
 use elf::needed::needed_libraries;
@@ -22,7 +20,10 @@ pub fn build_static_specification(
     executable_name: &str,
     data: &[u8],
 ) -> Result<Specification, ElfError> {
-    todo!("write this body from the doc comment above")
+    let mut spec = Specification::new(executable_name);
+    spec.libraries = needed_libraries(data)?;
+    spec.symbol_versions = required_symbol_versions(data)?;
+    Ok(spec)
 }
 
 /// Run 'orcs inspect'.
@@ -34,5 +35,13 @@ pub fn build_static_specification(
 /// 3. 'build_static_specification'; an error becomes '<path>: <error>'.
 /// 4. 'specification_to_json'.
 pub fn run(args: &InspectArgs) -> Result<String, String> {
-    todo!("write this body from the doc comment above")
+    let file_name = args
+        .executable
+        .file_name()
+        .ok_or_else(|| format!("no file name in {}", args.executable.display()))?;
+    let executable_name = file_name.to_string_lossy();
+    let bytes = read_elf_file(&args.executable).map_err(|error| error.to_string())?;
+    let spec = build_static_specification(&executable_name, &bytes)
+        .map_err(|error| format!("{}: {error}", args.executable.display()))?;
+    specification_to_json(&spec).map_err(|error| error.to_string())
 }
