@@ -2,3 +2,10 @@
 name = "verifier"
 version = "0.1.0"
 edition = "2024"
+
+[dependencies]
+host = { path = "../host" }
+schema = { path = "../schema" }
+
+[dev-dependencies]
+test_support = { path = "../../tests/test_support" }

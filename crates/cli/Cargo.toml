@@ -11,6 +11,7 @@ path = "src/main.rs"
 clap = { version = "4", features = ["derive"] }
 elf = { path = "../elf" }
 schema = { path = "../schema" }
+verifier = { path = "../verifier" }
 
 [dev-dependencies]
 test_support = { path = "../../tests/test_support" }

@@ -1,0 +1,6 @@
+ORCS verify --dry-run for test_hello_dynamic: 4 checks planned, none performed.
+
+1. library libc.so.6 [static_elf]: look for the file libc.so.6 in: tests/test_fixtures/test_sysfiles/test_lib_old
+2. symbol version GLIBC_2.2.5 of libc.so.6 [static_elf]: find libc.so.6 in the library directories, read the versions it defines, look for GLIBC_2.2.5
+3. symbol version GLIBC_2.34 of libc.so.6 [static_elf]: find libc.so.6 in the library directories, read the versions it defines, look for GLIBC_2.34
+4. CPU feature AVX2 [static_elf]: look for the flag avx2 in the flags lines of tests/test_fixtures/test_sysfiles/test_cpuinfo_avx2.txt

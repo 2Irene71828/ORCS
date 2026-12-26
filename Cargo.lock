@@ -100,6 +100,7 @@ dependencies = [
  "elf",
  "schema",
  "test_support",
+ "verifier",
 ]
 
 [[package]]
@@ -133,6 +134,11 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 [[package]]
 name = "host"
 version = "0.1.0"
+dependencies = [
+ "elf",
+ "test_support",
+ "thiserror",
+]
 
 [[package]]
 name = "is_terminal_polyfill"
@@ -323,6 +329,13 @@ dependencies = [
 [[package]]
 name = "test_integration"
 version = "0.1.0"
+dependencies = [
+ "elf",
+ "host",
+ "schema",
+ "test_support",
+ "verifier",
+]
 
 [[package]]
 name = "test_support"
@@ -363,6 +376,11 @@ checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
 [[package]]
 name = "verifier"
 version = "0.1.0"
+dependencies = [
+ "host",
+ "schema",
+ "test_support",
+]
 
 [[package]]
 name = "windows-link"

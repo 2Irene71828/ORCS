@@ -1,0 +1,3 @@
+GLIBC_2.2.5 { global: test_fake_a; };
+GLIBC_2.31 { global: test_fake_b; } GLIBC_2.2.5;
+GLIBC_2.34 { global: test_fake_c; } GLIBC_2.31;

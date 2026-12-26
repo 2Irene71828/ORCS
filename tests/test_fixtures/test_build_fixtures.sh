@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Builds the test programs in test_bin/ from the C files in test_src/.
+# Builds the test programs in test_bin/ and the fake libraries in test_sysfiles/ from the
+# files in test_src/.
 # Needs gcc, libc6-dev and gcc-multilib (for the 32-bit program) on Ubuntu.
 # A file that already exists is never rebuilt, so old checksums stay unchanged when later
 # weeks add files.
@@ -24,4 +25,11 @@ mkdir -p test_bin
 [ -e test_bin/test_truncated ] || head -c 30 test_bin/test_hello_dynamic > test_bin/test_truncated
 [ -e test_bin/test_empty ] || : > test_bin/test_empty
 
-sha256sum test_bin/* > test_checksums.sha256
+# Fake system libraries (Phase 2): directories that pretend to be /lib on two machines,
+# one with an older libc (no GLIBC_2.34) and one with a newer libc and a libm.
+mkdir -p test_sysfiles/test_lib_old test_sysfiles/test_lib_new
+[ -e test_sysfiles/test_lib_old/libc.so.6 ] || gcc -shared -fPIC -Wl,--version-script=test_src/test_fake_libc_old.map -Wl,-soname,libc.so.6 -o test_sysfiles/test_lib_old/libc.so.6 test_src/test_fake_libc.c
+[ -e test_sysfiles/test_lib_new/libc.so.6 ] || gcc -shared -fPIC -Wl,--version-script=test_src/test_fake_libc_new.map -Wl,-soname,libc.so.6 -o test_sysfiles/test_lib_new/libc.so.6 test_src/test_fake_libc.c
+[ -e test_sysfiles/test_lib_new/libm.so.6 ] || gcc -shared -fPIC -Wl,-soname,libm.so.6 -o test_sysfiles/test_lib_new/libm.so.6 test_src/test_fake_libm.c
+
+sha256sum test_bin/* test_sysfiles/test_lib_*/* > test_checksums.sha256

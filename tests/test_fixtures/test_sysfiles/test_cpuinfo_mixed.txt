@@ -1,0 +1,9 @@
+processor	: 0
+vendor_id	: GenuineIntel
+flags		: sse2 popcnt avx2
+bugs		: spectre_v1
+
+processor	: 1
+vendor_id	: GenuineIntel
+flags		: sse2 popcnt
+bugs		: spectre_v1

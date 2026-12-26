@@ -1,2 +1,7 @@
-//! Will compare a specification with a machine and report a verdict for each entry.
-//! Empty on purpose: this crate is filled in a later phase. Do not add code here during Phase 1.
+//! Compares a specification with a machine and gives a verdict for each entry.
+//! `plan` lists the checks without touching the machine; `check` performs them; `report` holds
+//! the results.
+
+pub mod check;
+pub mod plan;
+pub mod report;

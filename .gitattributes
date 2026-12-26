@@ -1,2 +1,3 @@
 * text=auto eol=lf
 tests/test_fixtures/test_bin/* -text
+tests/test_fixtures/test_sysfiles/test_lib_*/* -text

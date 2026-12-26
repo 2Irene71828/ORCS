@@ -2,3 +2,10 @@
 name = "host"
 version = "0.1.0"
 edition = "2024"
+
+[dependencies]
+elf = { path = "../elf" }
+thiserror = "2"
+
+[dev-dependencies]
+test_support = { path = "../../tests/test_support" }

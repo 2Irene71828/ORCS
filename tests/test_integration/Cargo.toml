@@ -3,3 +3,10 @@ name = "test_integration"
 version = "0.1.0"
 edition = "2024"
 publish = false
+
+[dependencies]
+elf = { path = "../../crates/elf" }
+host = { path = "../../crates/host" }
+schema = { path = "../../crates/schema" }
+verifier = { path = "../../crates/verifier" }
+test_support = { path = "../test_support" }

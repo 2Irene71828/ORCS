@@ -1,0 +1,13 @@
+ORCS verify for test_hello_dynamic
+
+[Satisfied] library libc.so.6 [static_elf]
+    evidence: found at tests/test_fixtures/test_sysfiles/test_lib_old/libc.so.6
+[Satisfied] symbol version GLIBC_2.2.5 of libc.so.6 [static_elf]
+    evidence: tests/test_fixtures/test_sysfiles/test_lib_old/libc.so.6 defines GLIBC_2.2.5
+[Missing] symbol version GLIBC_2.34 of libc.so.6 [static_elf]
+    evidence: tests/test_fixtures/test_sysfiles/test_lib_old/libc.so.6 defines only: GLIBC_2.2.5, GLIBC_2.31
+[Satisfied] CPU feature AVX2 [static_elf]
+    evidence: flag avx2 is present in tests/test_fixtures/test_sysfiles/test_cpuinfo_avx2.txt
+
+Summary: 3 Satisfied, 1 Missing, 0 Unknown.
+ORCS reports what was observed and what was tested. It does not say whether the program will run.
