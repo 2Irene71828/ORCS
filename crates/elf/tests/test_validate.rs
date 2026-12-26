@@ -58,23 +58,39 @@ fn test_rejects_32_bit() {
 /// test_bin/test_wrong_machine gives NotX86_64.
 #[test]
 fn test_rejects_wrong_machine() {
-    todo!("write this body from the doc comment above")
+    let result = validate_elf_bytes(&fixture_bytes("test_wrong_machine"));
+    assert!(
+        matches!(result, Err(ElfError::NotX86_64)),
+        "expected NotX86_64, got {result:?}"
+    );
 }
 
 /// test_bin/test_truncated gives Malformed.
 #[test]
 fn test_rejects_truncated_file() {
-    todo!("write this body from the doc comment above")
+    let result = validate_elf_bytes(&fixture_bytes("test_truncated"));
+    assert!(
+        matches!(result, Err(ElfError::Malformed(_))),
+        "expected Malformed, got {result:?}"
+    );
 }
 
 /// The number of bytes read from test_bin/test_hello_dynamic equals the file size from std::fs::metadata.
 #[test]
 fn test_read_elf_file_returns_file_bytes() {
-    todo!("write this body from the doc comment above")
+    let path = test_fixture_path("test_bin/test_hello_dynamic");
+    let bytes = read_elf_file(&path).unwrap();
+    let expected_len = std::fs::metadata(&path).unwrap().len();
+    assert_eq!(bytes.len() as u64, expected_len);
 }
 
 /// Reading a path that does not exist gives Io, and the path inside the error equals the path given.
 #[test]
 fn test_missing_file_is_io_error_with_path() {
-    todo!("write this body from the doc comment above")
+    let missing = Path::new("orcs_nonexistent_file");
+    let result = read_elf_file(missing);
+    match result {
+        Err(ElfError::Io { path, .. }) => assert_eq!(path, missing),
+        other => panic!("expected Io error, got {other:?}"),
+    }
 }
