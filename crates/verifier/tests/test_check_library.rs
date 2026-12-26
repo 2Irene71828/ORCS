@@ -1,5 +1,3 @@
-// SKELETON: remove the next line when this file is finished.
-#![allow(unused_variables, unused_imports, dead_code)]
 use std::path::PathBuf;
 
 use test_support::test_fixture_path;
@@ -21,18 +19,37 @@ fn env_with_dirs(names: &[&str]) -> VerifyEnv {
 /// libc.so.6 with test_lib_old: Satisfied, evidence "found at <test_lib_old>/libc.so.6".
 #[test]
 fn test_library_found_is_satisfied() {
-    todo!("write this body from the doc comment above")
+    let env = env_with_dirs(&["test_lib_old"]);
+    let path = test_fixture_path("test_sysfiles/test_lib_old/libc.so.6");
+    assert_eq!(
+        judge_library("libc.so.6", &env),
+        (Verdict::Satisfied, format!("found at {}", path.display()))
+    );
 }
 
 /// libm.so.6 with [test_lib_old, test_does_not_exist]: Missing, evidence
 /// "not found in: <test_lib_old>, <test_does_not_exist>" (both directories, in order).
 #[test]
 fn test_library_not_found_is_missing() {
-    todo!("write this body from the doc comment above")
+    let env = env_with_dirs(&["test_lib_old", "test_does_not_exist"]);
+    let first = test_fixture_path("test_sysfiles/test_lib_old");
+    let second = test_fixture_path("test_sysfiles/test_does_not_exist");
+    assert_eq!(
+        judge_library("libm.so.6", &env),
+        (
+            Verdict::Missing,
+            format!("not found in: {}, {}", first.display(), second.display())
+        )
+    );
 }
 
 /// libc.so.6 with [test_lib_new, test_lib_old]: the evidence names the file in test_lib_new.
 #[test]
 fn test_library_first_directory_wins() {
-    todo!("write this body from the doc comment above")
+    let env = env_with_dirs(&["test_lib_new", "test_lib_old"]);
+    let path = test_fixture_path("test_sysfiles/test_lib_new/libc.so.6");
+    assert_eq!(
+        judge_library("libc.so.6", &env),
+        (Verdict::Satisfied, format!("found at {}", path.display()))
+    );
 }
